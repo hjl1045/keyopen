@@ -12,8 +12,7 @@ final class AppActions: ObservableObject {
     let tipJar = TipJar()
     @Published private(set) var launchAtLogin = SMAppService.mainApp.status == .enabled
 
-    /// Hides the hotkey panel before a window opens: it floats, and would sit
-    /// on top of the window the user just asked for.
+    /// Hides the shortcut list before opening a separate window.
     var dismissPanel: () -> Void = {}
 
     private var windows: [String: NSWindow] = [:]

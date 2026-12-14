@@ -2,6 +2,24 @@ import XCTest
 @testable import KeyOpenCore
 
 final class PanelLayoutTests: XCTestCase {
+    func testPopoverFitsTheSafeAreaWhenContentSizeIncludesThePerimeter() {
+        let collapsed = CGSize(width: 340, height: 467)
+        let expanded = CGSize(width: 340, height: 647)
+        let initiallyClipped = CGSize(width: 314, height: 441)
+        let fitted = PanelLayout.popoverSize(fitting: collapsed, current: collapsed, safeArea: initiallyClipped)
+        XCTAssertEqual(fitted, CGSize(width: 366, height: 493))
+        XCTAssertEqual(PanelLayout.popoverSize(fitting: expanded, current: fitted, safeArea: collapsed),
+                       CGSize(width: 366, height: 673))
+        XCTAssertEqual(PanelLayout.popoverSize(fitting: collapsed, current: fitted, safeArea: collapsed), fitted)
+    }
+
+    func testPopoverKeepsNativeInsetsWhenAppKitAlreadyReservesThePerimeter() {
+        let collapsed = CGSize(width: 340, height: 467)
+        let expanded = CGSize(width: 340, height: 647)
+        XCTAssertEqual(PanelLayout.popoverSize(fitting: expanded, current: collapsed, safeArea: collapsed), expanded)
+        XCTAssertEqual(PanelLayout.popoverSize(fitting: collapsed, current: .zero, safeArea: .zero), collapsed)
+    }
+
     /// The regression that shipped: the list collapsed to nothing and clipped
     /// every section away, leaving a panel with a header and a scrollbar stub.
     func testTheListNeverCollapses() {

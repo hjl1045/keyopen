@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// One shared tracker feeds both the menu-bar panel and the global-hotkey panel.
     let tracker = FrontmostTracker()
     let actions = AppActions()
+    private var menuBarPopover: MenuBarPopover?
     private var panelController: PanelController?
     private var hotkey: GlobalHotkey?
 
@@ -13,9 +14,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Menu-bar-only app: no Dock icon, no main window.
         NSApp.setActivationPolicy(.accessory)
 
+        let popover = MenuBarPopover(tracker: tracker, actions: actions)
+        self.menuBarPopover = popover
         let controller = PanelController(tracker: tracker, actions: actions)
         self.panelController = controller
-        actions.dismissPanel = { [weak controller] in controller?.hide() }
+        actions.dismissPanel = { [weak controller, weak popover] in
+            popover?.hide()
+            controller?.hide()
+        }
         if LibraryAccess.isSandboxed {
             actions.tipJar.listenForTransactions()
         } else {

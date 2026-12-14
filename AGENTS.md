@@ -12,5 +12,5 @@ A macOS menu-bar app that shows which keyboard shortcuts are still free. Swift p
 - Absence is not "free": system defaults the user never changed have no stored entry.
 - Agents cannot see or click the app's UI. Put decisions and layout arithmetic in `KeyOpenCore` where tests can reach them, and say plainly what still needs a person to look.
 - The installed app does not track `main`: rebuild with `scripts/package.sh` and reinstall before anyone tests it.
-- Give `MenuBarExtra(.window)` content a solid background; the default glass washes out the palette.
+- Keep the menu-bar popover sized to its hosted content and give it a solid background.
 - Releases: `docs/DISTRIBUTION.md`; App Store: `docs/APP_STORE.md`.

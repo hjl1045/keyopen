@@ -22,6 +22,14 @@ public enum PanelLayout {
     /// Beyond this the list scrolls instead of growing.
     public static let maxListHeight: CGFloat = 420
 
+    /// Convert an ideal SwiftUI size into the AppKit size that gives it that safe area.
+    /// AppKit may already account for its perimeter in the current content size.
+    public static func popoverSize(fitting ideal: CGSize, current: CGSize, safeArea: CGSize) -> CGSize {
+        guard safeArea.width > 0, safeArea.height > 0 else { return ideal }
+        return CGSize(width: ceil(ideal.width + current.width - safeArea.width),
+                      height: ceil(ideal.height + current.height - safeArea.height))
+    }
+
     public struct SectionMetrics: Sendable {
         public let rows: Int
         public let expanded: Bool
