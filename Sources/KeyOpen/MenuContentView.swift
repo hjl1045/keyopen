@@ -8,7 +8,7 @@ struct MenuContentView: View {
     @EnvironmentObject private var actions: AppActions
     @EnvironmentObject private var updates: UpdateChecker
     @EnvironmentObject private var libraryAccess: LibraryAccess
-    @StateObject private var viewModel = ScanViewModel()
+    @StateObject private var viewModel: ScanViewModel
 
     private static let permissionRecheck = Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()
 
@@ -25,6 +25,11 @@ struct MenuContentView: View {
 
     /// The window this view is shown in, so it can tell whether it's on screen.
     @State private var host = HostWindow()
+
+    @MainActor
+    init(viewModel: ScanViewModel? = nil) {
+        _viewModel = StateObject(wrappedValue: viewModel ?? ScanViewModel())
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -93,7 +98,9 @@ struct MenuContentView: View {
         }
         .padding(16)
         .frame(width: 340)
-        .onAppear { rescan() }
+        .onAppear {
+            if viewModel.result == nil && !viewModel.isScanning { rescan() }
+        }
         .background(WindowReader { host.window = $0 })
         // Follow the app you switch to while the panel is open: the hotkey
         // panel floats over other apps and kept showing the one it opened over.
