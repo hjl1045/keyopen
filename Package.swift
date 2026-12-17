@@ -8,5 +8,6 @@ let package = Package(
         .target(name: "KeyOpenCore"),
         .testTarget(name: "KeyOpenCoreTests", dependencies: ["KeyOpenCore"]),
         .executableTarget(name: "KeyOpen", dependencies: ["KeyOpenCore"]),
+        .testTarget(name: "KeyOpenLaunchTests", dependencies: ["KeyOpen"]),
     ]
 )
