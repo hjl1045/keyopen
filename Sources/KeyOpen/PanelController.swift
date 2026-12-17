@@ -85,6 +85,7 @@ final class PanelController {
         panel.level = .floating
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
+        panel.isRestorable = false
         // Appear on the current Space, including over fullscreen apps — otherwise
         // the panel can be created "visible" but stranded on another Space.
         // (.canJoinAllSpaces and .moveToActiveSpace are mutually exclusive.)

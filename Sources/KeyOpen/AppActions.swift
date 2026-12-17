@@ -92,6 +92,7 @@ final class AppActions: ObservableObject {
             window.titleVisibility = .hidden
             window.titlebarAppearsTransparent = true
             window.isReleasedWhenClosed = false
+            window.isRestorable = false
             window.center()
             windows[key] = window
             return window
